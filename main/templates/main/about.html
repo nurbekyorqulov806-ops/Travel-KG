@@ -1,1 +1,173 @@
-{% extends "main/base.html" %}{% block content %}<h1>Sayt haqida</h1><p>Qirg‘iziston hududlari, joylari va mehmonxonalari bo‘yicha ma’lumotnoma. Bron va to‘lov yo‘q. Ma’lumotlar to‘liq emas, safardan oldin rasmiy manbadan tekshiring.</p>{% endblock %}
+<section class="about-section">
+  <div class="about-container">
+
+    <div class="about-badge">🌍 BIZ HAQIMIZDA</div>
+
+    <h2>
+      Qirg‘izistonni biz bilan <br>
+      <span>kashf eting!</span>
+    </h2>
+
+    <p class="about-description">
+      Ushbu sayt Qirg‘izistonning betakror tabiati,
+      tarixiy obidalari va mashhur sayyohlik maskanlari
+      bilan tanishtirish maqsadida yaratilgan.
+    </p>
+
+    <div class="about-cards">
+
+      <div class="about-card">
+        <div class="card-icon">🏔️</div>
+        <h3>Diqqatga sazovor joylar</h3>
+        <p>
+          Qirg‘izistonning go‘zal tog‘lari, ko‘llari,
+          tarixiy va turistik maskanlari haqida ma’lumot.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="card-icon">🏨</div>
+        <h3>Mehmonxonalar</h3>
+        <p>
+          Sayohatchilar uchun qulay mehmonxonalar,
+          yashash sharoitlari va xizmatlar haqida ma’lumot.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="card-icon">✈️</div>
+        <h3>Sayohat imkoniyatlari</h3>
+        <p>
+          Sayohatingizni rejalashtiring va
+          Qirg‘izistonning yangi go‘shaklarini kashf eting.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="about-footer">
+      <h3>Bizning maqsadimiz</h3>
+      <p>
+        Qirg‘iziston turizmini targ‘ib qilish va
+        sayohatchilarga kerakli ma’lumotlarni
+        qulay hamda tezkor tarzda yetkazish.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.about-section {
+  padding: 70px 20px;
+  background: linear-gradient(135deg, #e8f5f1, #edf5ff);
+  font-family: Arial, sans-serif;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-badge {
+  display: inline-block;
+  padding: 10px 22px;
+  background: #d1fae5;
+  color: #047857;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.about-container h2 {
+  font-size: 42px;
+  color: #173b36;
+  margin: 22px 0;
+  line-height: 1.3;
+}
+
+.about-container h2 span {
+  color: #0d9488;
+}
+
+.about-description {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #52636b;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.about-card {
+  background: white;
+  padding: 30px 22px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+  transition: 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.card-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.about-card h3 {
+  color: #174c43;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.about-card p {
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.about-footer {
+  margin-top: 40px;
+  padding: 30px;
+  background: #145c52;
+  color: white;
+  border-radius: 18px;
+}
+
+.about-footer h3 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.about-footer p {
+  line-height: 1.8;
+  max-width: 750px;
+  margin: auto;
+  color: #e0f2f1;
+}
+
+@media (max-width: 768px) {
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about-container h2 {
+    font-size: 30px;
+  }
+
+  .about-section {
+    padding: 45px 15px;
+  }
+}
+</style>
