@@ -1,0 +1,4 @@
+{% extends "main/base.html" %}{% block content %}<h1>Bandlik va mehmonlar oqimi</h1><p>2025-yil natijalari, 2024-yil bilan solishtirma. Xonalar bandligi foizi bo‘yicha rasmiy ko‘rsatkich topilmadi, shuning uchun dam oluvchilar soni berilgan.</p>
+<div class="stats">{% for n, t in cards %}<div><b>{{ n }}</b>{{ t }}</div>{% endfor %}</div><h2>Diagrammalar</h2>{% include "main/charts.html" %}
+<h2>Solishtirma jadval</h2><div class="wrap"><table class="data"><thead><tr><th>Ko‘rsatkich</th><th>2024</th><th>2025</th></tr></thead><tbody>{% for a,b,c in rows %}<tr><td>{{ a }}</td><td>{{ b }}</td><td>{{ c }}</td></tr>{% endfor %}</tbody></table></div>
+<p>Manbalar: {% for s in src %}<a href="{{ s }}">{{ forloop.counter }}-manba</a> {% endfor %}(Milliy statistika qo‘mitasi ma’lumoti asosida).</p>{% endblock %}

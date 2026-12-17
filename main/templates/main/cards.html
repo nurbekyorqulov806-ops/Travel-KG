@@ -1,0 +1,1 @@
+{% extends "main/base.html" %}{% block content %}<h1>{{ title }}</h1><p>{{ lead }}</p>{% for head, cards in sections %}<h2>{{ head }}</h2><div class="grid">{% for name, wiki, text in cards %}<article class="item"><div class="ph" data-wiki="{{ wiki }}" data-only="1"></div><h3>{{ name }}</h3><p>{{ text }}</p></article>{% endfor %}</div>{% endfor %}{% endblock %}

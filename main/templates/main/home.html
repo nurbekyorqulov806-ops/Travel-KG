@@ -1,0 +1,18 @@
+{% extends "main/base.html" %}
+{% block hero %}<header class="hero"><div><span class="tag">QIRG‘IZISTON · 2025–2026</span><h1>Turizm va mehmonxona infratuzilmasi</h1><p>Hududlar, joylashtirish obyektlari va sayyohlik ko‘rsatkichlari yagona platformada.</p><a class="go" href="{% url 'map' %}">Xaritani ochish</a> <a class="go" href="{% url 'stats' %}">Dinamika</a></div><div class="shot"></div></header><h2>Asosiy ko‘rsatkichlar, 2025</h2>{% endblock %}
+{% block content %}
+<div class="stats">{% for n,t in stats %}<div><b>{{ n }}</b>{{ t }}</div>{% endfor %}</div>
+<h2>Aholi (2026-yil 1-oktabr)</h2><div class="stats"><div><b>7 499 400</b>respublika</div><div><b>1 382 500</b>Bishkek</div><div><b>494 800</b>O‘sh shahri</div><div><b>199 900</b>km² yer maydoni (taxminan)</div></div><p><a href="https://24.kg/en/article/kyrgyzstans-permanent-population-reaches-nearly-75-million">Aholi manbasi: 24.kg, Milliy statistika qo‘mitasi ma’lumoti</a></p><h2>Xaritada hududlar</h2><div id="map"></div>
+<h2>Hududlar</h2><div class="grid">{% for r in regions %}<div class="item"><h3>{{ r.name }}</h3><p>{{ r.about }}</p><div data-wiki="{{ r.name }}"></div><a href="{% url 'places' %}?region={{ r.id }}">Joylarni ko‘rish</a></div>{% endfor %}</div>
+<h2>Safar byudjeti</h2><p>O‘z narxlaringizni kiriting (som).</p>
+<input id="d" type="number" min="1" value="5" aria-label="Kunlar"> kun ×
+<input id="c" type="number" min="0" value="4000" aria-label="Kunlik xarajat"> = <b id="t"></b>
+<h2>Foydali ma’lumot</h2><p>Valyuta: qirg‘iz somi (KGS). Tillar: qirg‘iz va rus. Favqulodda raqam: 112. Viza qoidalarini safardan oldin rasmiy manbadan tekshiring.</p>
+{{ points|json_script:"pts" }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const calc=()=>t.textContent=(d.value*c.value).toLocaleString()+" som";d.oninput=c.oninput=calc;calc();
+if(window.L){const m=L.map("map").setView([41.3,74.6],6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(m);
+JSON.parse(pts.textContent).forEach(x=>L.circleMarker(x.p,{color:"#c8323c"}).addTo(m).bindPopup(x.n))}
+</script>{% endblock %}

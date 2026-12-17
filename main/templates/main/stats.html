@@ -1,0 +1,5 @@
+{% extends "main/base.html" %}{% block content %}<h1>{{ L.stats }}</h1>{% if usd %}<p>1 USD = {{ usd }} som</p>{% endif %}<div class="grid" id="charts"></div>
+<h2>Hududlar bo‘yicha (sayt katalogi, rasmiy statistika emas)</h2><div class="wrap"><table class="data"><thead><tr><th>Hudud</th><th>Joylar</th><th>Mehmonxonalar</th></tr></thead><tbody>{% for r in regions %}<tr><td>{{ r.name }}</td><td>{{ r.p }}</td><td>{{ r.h }}</td></tr>{% endfor %}</tbody></table></div>
+{{ charts|json_script:"cd" }}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>if(window.Chart)JSON.parse(document.getElementById("cd").textContent).forEach(c=>{const d=document.createElement("div");d.className="item";const h=document.createElement("h3");h.textContent=c.title;const v=document.createElement("canvas");d.append(h,v);document.getElementById("charts").append(d);
+new Chart(v,{type:c.type,data:{labels:c.labels,datasets:[{label:c.title,data:c.data,backgroundColor:["#2b9fc4","#ffc43d","#c8323c","#5bb98c","#9a7fd1"]}]},options:{plugins:{legend:{display:c.type=="doughnut"}}}})})</script>{% endblock %}

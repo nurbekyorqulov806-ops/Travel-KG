@@ -1,0 +1,6 @@
+{% extends "main/base.html" %}{% block content %}<h1>Tasnif va xalqaro e’tirof</h1><h2>Joylashtirish va turizm obyektlari, 2025</h2>{% include "main/charts.html" %}
+<div class="wrap"><table class="data"><thead><tr><th>Toifa</th><th>Soni</th></tr></thead><tbody>{% for a,b in types %}<tr><td>{{ a }}</td><td>{{ b }}</td></tr>{% endfor %}</tbody></table></div>
+<p>Bundan tashqari 2 316 mehmon uyi qayd etilgan. <a href="https://www.stat.gov.kg/media/publicationarchive/4539d006-b800-4b5b-9d35-bbffacce41d6.pdf">Manba: stat.gov.kg</a></p>
+<h2>UNESCO Jahon merosi</h2><div class="grid">{% for n,y,t in unesco %}<div class="item"><span class="tag">{{ y }}-yildan</span><h3>{{ n }}</h3><p>{{ t }}</p></div>{% endfor %}</div>
+<h2>Mehmonxonalar yulduzlari</h2><p>Bron saytlarida ko‘rsatilgan toifalar. Bu davlat sertifikati emas. Mehmonxonalarning xalqaro ekologik sertifikatlari tasdiqlanmadi.</p>
+<div class="wrap"><table class="data"><thead><tr><th>Mehmonxona</th><th>Hudud</th><th>Yulduz</th></tr></thead><tbody>{% for h in stars %}<tr><td>{{ h.name }}</td><td>{{ h.region.name }}</td><td>{{ h.stars }}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

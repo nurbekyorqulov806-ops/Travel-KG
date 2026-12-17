@@ -1,0 +1,62 @@
+<!doctype html><html lang="{{ lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KG Atlas | Qirg‘iziston analitikasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"><link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+<style>
+:root{--sky:#f5f7f9;--card:#fff;--ink:#12232e;--mute:#667985;--line:#e3e9ed;--lake:#0f6177;--link:#0f6177;--sun:#e8a13a;--red:#c8323c}
+:root.dark{--sky:#0a1119;--card:#121c27;--ink:#e7eef3;--mute:#8fa3b1;--line:#22313f;--link:#5cc8e8}
+*{box-sizing:border-box}body{margin:0;padding-left:248px;background:var(--sky);color:var(--ink);font:15px/1.6 Manrope,system-ui,sans-serif}
+a{color:var(--link)}h1{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2}h2{font-size:19px;margin:36px 0 14px}
+nav{position:fixed;inset:0 auto 0 0;width:248px;display:flex;flex-direction:column;gap:3px;padding:18px 14px;background:var(--card);border-right:1px solid var(--line);overflow:auto;z-index:2000;transition:transform .25s}
+.brand{font-weight:800;font-size:18px;padding:0 10px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}.brand small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+nav a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;transition:.2s}
+nav a svg{width:18px;height:18px}nav a:hover{background:var(--line);transform:translateX(3px)}nav a.on{background:#0f617718;color:var(--link);box-shadow:inset 3px 0 var(--link)}
+main{max-width:1320px;margin:auto;padding:28px 32px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:100%}
+button,.go{position:relative;overflow:hidden;display:inline-block;border:0;border-radius:10px;padding:9px 16px;background:var(--lake);color:#fff;font:600 14px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:.2s}
+button:hover,.go:hover{filter:brightness(1.15);transform:translateY(-1px);box-shadow:0 8px 20px #0f617744}button:active{transform:scale(.96)}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff7;animation:rip .6s forwards}@keyframes rip{to{transform:scale(14);opacity:0}}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.hero>div{padding:34px}.hero .shot{min-height:300px;background:var(--bg,linear-gradient(135deg,#0f6177,#0a2a36)) center/cover}.tag{color:var(--link);font-weight:800;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.stats>div,.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--mute);transition:.25s}
+.stats>div:first-child{background:linear-gradient(135deg,#0f6177,#0b4152);color:#d5eef5}.stats b{display:block;font-size:32px;font-weight:800;color:var(--ink)}.stats>div:first-child b{color:#fff}
+.stats>div:hover,.item:hover{transform:translateY(-4px);box-shadow:0 14px 32px #0b233022}.item h3{margin:0 0 6px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}.pic{width:100%;height:190px;object-fit:cover;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}td,th{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left}th{cursor:pointer;color:var(--mute);font-size:12px}tbody tr:hover{background:#0f617710}.wrap{overflow-x:auto}
+#map{height:420px;border-radius:14px;border:1px solid var(--line)}dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;max-width:520px}dialog::backdrop{background:#0008;backdrop-filter:blur(4px)}
+.in{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(20px)}}footer{padding:24px 32px;color:var(--mute);font-size:13px}
+#menu{display:none;position:fixed;top:10px;right:10px;z-index:2001}
+@media(max-width:900px){body{padding-left:0}#menu{display:block}nav{transform:translateX(-100%)}nav.open{transform:none}main{padding:56px 16px}.hero{grid-template-columns:1fr}.hero>div{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ph{height:190px;margin-bottom:28px;border-radius:12px;background:linear-gradient(135deg,#0f6177,#e8a13a);position:relative}.ph img{width:100%;height:100%;object-fit:cover;border-radius:12px;transition:.4s}.item:hover .ph img{transform:scale(1.04)}.cap{position:absolute;top:100%;left:0;font-size:11px}
+#mode{width:66px;height:32px;padding:0;border-radius:30px;background:linear-gradient(120deg,#7cc7f0,#ffd36a);vertical-align:middle}
+#mode span{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff3b0;box-shadow:0 0 10px #ffb300;transition:.35s}
+:root.dark #mode{background:linear-gradient(120deg,#0b1030,#35306b)}:root.dark #mode span{left:37px;background:transparent;box-shadow:inset -9px -3px 0 #e8ecff}
+</style><script>try{if(localStorage.theme==="dark")document.documentElement.classList.add("dark")}catch(e){}</script></head><body>
+<button id="menu" aria-label="Menyu">☰</button><nav><div class="brand">KG ATLAS<small>Qirg‘iziston turizm analitikasi</small></div>
+<a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}on{% endif %}"><i data-lucide="layout-dashboard"></i>Umumiy</a>
+<a href="{% url 'stats' %}" class="{% if request.resolver_match.url_name == 'stats' %}on{% endif %}"><i data-lucide="trending-up"></i>{{ L.stats }}</a>
+<a href="{% url 'occupancy' %}"><i data-lucide="users"></i>Bandlik</a><a href="{% url 'classification' %}"><i data-lucide="award"></i>Tasnif</a><a href="{% url 'places' %}" class="{% if request.resolver_match.url_name == 'places' %}on{% endif %}"><i data-lucide="mountain"></i>{{ L.places }}</a>
+<a href="{% url 'hotels' %}" class="{% if request.resolver_match.url_name == 'hotels' %}on{% endif %}"><i data-lucide="building-2"></i>{{ L.hotels }}</a>
+<a href="{% url 'brands' %}" class="{% if request.resolver_match.url_name == 'brands' %}on{% endif %}"><i data-lucide="globe"></i>Brendlar</a>
+<a href="{% url 'map' %}" class="{% if request.resolver_match.url_name == 'map' %}on{% endif %}"><i data-lucide="map"></i>Xarita</a>
+<a href="{% url 'routes' %}" class="{% if request.resolver_match.url_name == 'routes' %}on{% endif %}"><i data-lucide="route"></i>{{ L.routes }}</a>
+<a href="{% url 'culture' %}" class="{% if request.resolver_match.url_name == 'culture' %}on{% endif %}"><i data-lucide="utensils"></i>Madaniyat</a>
+<a href="{% url 'transport' %}" class="{% if request.resolver_match.url_name == 'transport' %}on{% endif %}"><i data-lucide="bus"></i>{{ L.transport }}</a>
+<a href="{% url 'contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}on{% endif %}"><i data-lucide="mail"></i>{{ L.contact }}</a>
+<a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}on{% endif %}"><i data-lucide="info"></i>Sayt haqida</a>
+<p style="margin-top:auto"><button id="mode" aria-label="Mavzuni almashtirish"><span></span></button> <button id="src">Manbalar</button></p>
+<form method="post" action="{% url 'set_language' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button name="language" value="uz">UZ</button> <button name="language" value="ky">KG</button> <button name="language" value="ru">RU</button></form>
+</nav>
+<main>{% for m in messages %}<p><b>{{ m }}</b></p>{% endfor %}{% block hero %}{% endblock %}{% block content %}{% endblock %}</main>
+<footer>Statistika: KR Milliy statistika qo‘mitasi ma’lumotlari, OAV orqali. Batafsil: “Manbalar”.</footer>
+<dialog id="dlg"><h3>Ma’lumot manbalari</h3><p>KR Milliy statistika qo‘mitasi (stat.gov.kg raqamlari OAV orqali), 24.kg, The Asia Today, Trend.az, Wikipedia, kyrgyzstanplanner.com, OpenStreetMap, Open-Meteo, nbkr.kg.</p><form method="dialog"><button>Yopish</button></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+document.getElementById("menu").onclick=()=>document.querySelector("nav").classList.toggle("open");
+document.getElementById("mode").onclick=()=>{const d=document.documentElement.classList.toggle("dark");try{localStorage.theme=d?"dark":"light"}catch(e){}};
+document.getElementById("src").onclick=()=>document.getElementById("dlg").showModal();
+document.querySelectorAll("table.data").forEach(t=>{const bar=document.createElement("p"),q=document.createElement("input"),body=t.tBodies[0];
+q.placeholder="Jadvaldan qidirish";q.oninput=()=>[...body.rows].forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q.value.toLowerCase()));bar.append(q);
+["csv","xlsx"].forEach(x=>{const k=document.createElement("button");k.textContent=x.toUpperCase();k.onclick=()=>window.XLSX&&XLSX.writeFile(XLSX.utils.table_to_book(t),"jadval."+x,{bookType:x});bar.append(" ",k)});
+t.parentNode.before(bar);
+[...t.tHead.rows[0].cells].forEach((h,i)=>{let dir=1;h.onclick=()=>{[...body.rows].sort((a,c)=>dir*a.cells[i].textContent.localeCompare(c.cells[i].textContent,"uz",{numeric:true})).forEach(r=>body.append(r));dir=-dir}})});
+</script><script src="https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js"></script><script>window.lucide&&lucide.createIcons()</script>{% include "main/fx.html" %}</body></html>

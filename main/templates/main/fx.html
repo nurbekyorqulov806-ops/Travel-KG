@@ -1,0 +1,14 @@
+<script>
+(()=>{
+document.addEventListener("pointerdown",e=>{const b=e.target.closest("button,.go");if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement("span");s.className="rip";s.style.left=e.clientX-r.left+"px";s.style.top=e.clientY-r.top+"px";b.append(s);setTimeout(()=>s.remove(),600)});
+const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}));document.querySelectorAll(".item,.stats>div").forEach(x=>io.observe(x));
+const W={"Bishkek":"Bishkek","Chuy":"Chüy Region","Issiqko‘l":"Issyk-Kul","Norin":"Naryn Region","Talas":"Talas Region","Jalolobod":"Jalal-Abad Region","O‘sh viloyati":"Osh Region","O‘sh shahri":"Osh","Botken":"Batken Region",
+"So‘ng-Ko‘l":"Song-Kul","Tosh-Rabot":"Tash Rabat","Ala-Archa":"Ala Archa National Park","Burana minorasi":"Burana Tower","Arslonbob":"Arslanbob","Sari-Chelak":"Sary-Chelek Nature Reserve","Sulaymon tog‘i":"Sulayman Mountain","Jeti-O‘g‘uz":"Jeti-Ögüz (rocks)","Manas Ordo":"Manas Ordo","Lenin cho‘qqisi":"Lenin Peak","Ko‘l-Suu":"Kel-Suu","Ala-Too maydoni":"Ala-Too Square","O‘sh bozori":"Osh Bazaar","Oltin Arashan":"Altyn Arashan","Skazka darasi":"Skazka Canyon"};
+const get=t=>fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t)).then(r=>r.ok?r.json():Promise.reject());
+document.querySelectorAll("[data-wiki]").forEach(el=>{const t=W[el.dataset.wiki]||el.dataset.wiki,only=el.dataset.only;get(t).then(d=>{
+if(only){if(!d.thumbnail)return;const i=new Image(),a=document.createElement("a");i.src=d.thumbnail.source;i.alt=t;i.loading="lazy";a.className="cap";a.target="_blank";a.href=d.content_urls.desktop.page;a.textContent=only=="sample"?"Namunaviy rasm (Wikipedia)":"Rasm: Wikipedia";el.replaceChildren(i,a);return}
+if(d.thumbnail){const i=new Image();i.src=d.thumbnail.source;i.alt=el.dataset.wiki;i.className="pic";i.loading="lazy";el.append(i)}
+const p=document.createElement("p"),a=document.createElement("a");p.textContent=d.extract;a.href=d.content_urls.desktop.page;a.textContent="Manba: Wikipedia (inglizcha)";a.target="_blank";el.append(p,a)}).catch(()=>{})});
+const h=document.querySelector(".hero");if(h)get("Burana Tower").then(d=>{const u=(d.originalimage||d.thumbnail).source;h.style.setProperty("--bg",`url("${u}")`)}).catch(()=>{});
+})();
+</script>

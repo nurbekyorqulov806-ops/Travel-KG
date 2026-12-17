@@ -1,0 +1,19 @@
+{% extends "main/base.html" %}{% block content %}<h1>Xarita</h1>
+<p><select id="reg" aria-label="Hudud"><option value="">Barcha hududlar</option>{% for r in regions %}<option value="{{ r.pk }}">{{ r.name }}</option>{% endfor %}</select>
+<label><input type="checkbox" value="region" checked> Hududlar</label> <label><input type="checkbox" value="place" checked> Joylar</label> <label><input type="checkbox" value="hotel" checked> Mehmonxonalar</label>
+<button id="theme">Qorong‘i / yorug‘</button></p>
+<div id="map" style="height:70vh"></div><p>Belgilar joylashuvi taxminiy. Yo‘lga chiqishdan oldin aniq manzilni tekshiring.</p>
+<style>.dark .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.9)}</style>
+{{ points|json_script:"pts" }}<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const data=JSON.parse(document.getElementById("pts").textContent),col={region:"#0b4f6c",place:"#c8323c",hotel:"#e09b00"};
+const m=L.map("map").setView([41.3,74.6],7),layer=L.layerGroup().addTo(m);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(m);
+function draw(){layer.clearLayers();const on=[...document.querySelectorAll("input[type=checkbox]:checked")].map(x=>x.value);
+const shown=data.filter(x=>on.includes(x.t)&&(!reg.value||x.r==reg.value));
+shown.forEach(x=>{const box=document.createElement("div"),a=document.createElement("a");a.href=x.u;a.textContent=x.n;box.append(a,document.createElement("br"),x.i);
+L.circleMarker(x.p,{color:col[x.t],radius:x.t=="region"?12:7,fillOpacity:.6}).bindPopup(box).addTo(layer)});
+if(reg.value&&shown.length)m.fitBounds(shown.map(x=>x.p),{maxZoom:9})}
+reg.onchange=draw;document.querySelectorAll("input[type=checkbox]").forEach(x=>x.onchange=draw);
+theme.onclick=()=>document.getElementById("map").classList.toggle("dark");draw();
+</script>{% endblock %}

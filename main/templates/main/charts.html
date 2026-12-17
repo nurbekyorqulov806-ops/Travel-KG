@@ -1,0 +1,4 @@
+<div class="grid" id="charts"></div>{{ charts|json_script:"cd" }}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>if(window.Chart)JSON.parse(document.getElementById("cd").textContent).forEach(c=>{const d=document.createElement("div");d.className="item";const h=document.createElement("h3");h.textContent=c.title;const v=document.createElement("canvas");d.append(h,v);document.getElementById("charts").append(d);
+const col=["#0f6177","#e8a13a","#2b9fc4","#c8323c","#5bb98c","#9a7fd1"],round=c.type=="doughnut";
+new Chart(v,{type:c.type,data:{labels:c.labels,datasets:c.sets.map((s,i)=>({label:s.label,data:s.data,borderColor:col[i],backgroundColor:round?col:col[i]}))},options:{plugins:{legend:{display:round||c.sets.length>1,position:"bottom"}}}})})</script>
